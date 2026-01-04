@@ -1,0 +1,58 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore.Metadata.Internal;
+using Pronia.Contexts;
+
+namespace Pronia.Areas.Admin.Controllers
+{
+    [Area("Admin")]
+    public class SliderController(AppDbContext _context) : Controller
+    {
+       
+        public IActionResult Index()
+        {
+            var sliders = _context.Sliders.ToList();
+            return View(sliders);
+        }
+        [HttpGet]
+        public IActionResult Create()
+        {
+            return View();
+        }
+        [HttpPost]
+        public IActionResult Create(Slider slider)
+        {
+            if(ModelState.IsValid ==false)
+            {
+                return View();
+            }
+
+            //if(slider.DiscountPercentage <0 ||  slider.DiscountPercentage > 100)
+            //{
+            //    ModelState.AddModelError("DiscountPercentage", "Endirim 0 100 araliqinda olmalidir");
+            //    return View();
+            //}
+
+            string folderPath = @$"C:\Users\OnOff-09092023\Desktop\Pronia2\ProniaFiruzProj-2a0f8594d7422e10bdef8451336d5393e966a204\ProniaFiruzProj-2a0f8594d7422e10bdef8451336d5393e966a204\wwwroot\assets\images\website-images\{slider.Image.FileName}";
+            using FileStream stream = new(folderPath, FileMode.Create);
+
+            slider.Image.CopyTo(stream);
+
+            slider.ImageUrl = slider.Image.FileName;
+
+            _context.Sliders.Add(slider);
+            _context.SaveChanges(); 
+            return RedirectToAction("Index");
+        }
+        public IActionResult Delete(int id)
+        {
+            var slider = _context.Sliders.Find(id);
+            if(slider == null) {
+            return NotFound();
+            }
+            _context.Sliders.Remove(slider);
+            _context.SaveChanges();
+            return RedirectToAction("Index");
+        }
+        
+    }
+}

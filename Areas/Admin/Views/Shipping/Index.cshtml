@@ -1,0 +1,39 @@
+﻿@model List<Shipping>
+
+<div class="container">
+    <div class="row">
+        <div>
+
+            <a class="btn btn-success col-2 mt-3" asp-action="Create">Create</a>
+
+        </div>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th scope="col">Id</th>
+                    <th scope="col">Title</th>
+                    <th scope="col">Description</th>
+                    <th scope="col">ImageUrl</th>
+                    <th scope="col">Actions</th>
+
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var shipping in Model)
+                {
+                    <tr>
+                        <th scope="row">@shipping.Id</th>
+                        <td>@shipping.Title</td>
+                        <td>@shipping.Description</td>
+                        <td><img src="~/assets/images/website-images/@shipping.ImageUrl" alt="Alternate Text" /></td>
+                        <td>
+                            <a class="btn btn-warning" asp-action="Update" asp-route-id="@shipping.Id">Uptade</a>
+                            <a asp-action="Delete" asp-route-id="@shipping.Id" class="btn btn-danger">Delete</a>
+                        </td>
+                    </tr>
+                }
+
+            </tbody>
+        </table>
+    </div>
+</div>
