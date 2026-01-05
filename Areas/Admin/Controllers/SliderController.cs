@@ -5,9 +5,9 @@ using Pronia.Contexts;
 namespace Pronia.Areas.Admin.Controllers
 {
     [Area("Admin")]
-    public class SliderController(AppDbContext _context) : Controller
+    public class SliderController(AppDbContext _context, IWebHostEnvironment environment) : Controller
     {
-       
+        private readonly IWebHostEnvironment _environment;
         public IActionResult Index()
         {
             var sliders = _context.Sliders.ToList();
@@ -21,7 +21,7 @@ namespace Pronia.Areas.Admin.Controllers
         [HttpPost]
         public IActionResult Create(Slider slider)
         {
-            if(ModelState.IsValid ==false)
+            if (ModelState.IsValid ==false)
             {
                 return View();
             }
@@ -32,27 +32,33 @@ namespace Pronia.Areas.Admin.Controllers
             //    return View();
             //}
 
-            string folderPath = @$"C:\Users\OnOff-09092023\Desktop\Pronia2\ProniaFiruzProj-2a0f8594d7422e10bdef8451336d5393e966a204\ProniaFiruzProj-2a0f8594d7422e10bdef8451336d5393e966a204\wwwroot\assets\images\website-images\{slider.Image.FileName}";
+            string uniqueFileName = Guid.NewGuid().ToString() + slider.Image.FileName;
+
+            //string folderPath = @$"{environment.WebRootPath}\assets\images\website-images\{uniqueFileName}";
+            string folderPath = @$"{environment.WebRootPath}\assets\images\website-images\{uniqueFileName}";
+
+
             using FileStream stream = new(folderPath, FileMode.Create);
 
             slider.Image.CopyTo(stream);
 
-            slider.ImageUrl = slider.Image.FileName;
+            slider.ImageUrl = uniqueFileName;
 
             _context.Sliders.Add(slider);
-            _context.SaveChanges(); 
+            _context.SaveChanges();
             return RedirectToAction("Index");
         }
         public IActionResult Delete(int id)
         {
             var slider = _context.Sliders.Find(id);
-            if(slider == null) {
-            return NotFound();
+            if (slider == null)
+            {
+                return NotFound();
             }
             _context.Sliders.Remove(slider);
             _context.SaveChanges();
             return RedirectToAction("Index");
         }
-        
+
     }
 }
