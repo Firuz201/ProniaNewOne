@@ -26,6 +26,18 @@ namespace Pronia.Areas.Admin.Controllers
                 return View();
             }
 
+            if(!slider.Image.ContentType.Contains("image"))
+            {
+                ModelState.AddModelError("Image", "Yalniz sekil formatinda data daxil edin");
+                return View(slider);
+            }
+
+            if (slider.Image.Length > 2*1024*1024)
+            {
+                ModelState.AddModelError("Image", "File is too big!");
+                return View(slider);
+            }
+
             //if(slider.DiscountPercentage <0 ||  slider.DiscountPercentage > 100)
             //{
             //    ModelState.AddModelError("DiscountPercentage", "Endirim 0 100 araliqinda olmalidir");
@@ -35,7 +47,7 @@ namespace Pronia.Areas.Admin.Controllers
             string uniqueFileName = Guid.NewGuid().ToString() + slider.Image.FileName;
 
             //string folderPath = @$"{environment.WebRootPath}\assets\images\website-images\{uniqueFileName}";
-            string folderPath = @$"{environment.WebRootPath}\assets\images\website-images\{uniqueFileName}";
+            string folderPath = Path.Combine(_environment.WebRootPath, "assets", "images", "website-images", uniqueFileName);
 
 
             using FileStream stream = new(folderPath, FileMode.Create);
@@ -57,6 +69,16 @@ namespace Pronia.Areas.Admin.Controllers
             }
             _context.Sliders.Remove(slider);
             _context.SaveChanges();
+
+            string filePath = Path.Combine(_environment.WebRootPath, "assets", "images", "website-images", slider.ImageUrl);
+
+            if (System.IO.File.Exists(filePath))
+            {
+                System.IO.File.Delete(filePath);
+            }
+
+            System.IO.File.Delete(filePath);
+
             return RedirectToAction("Index");
         }
 

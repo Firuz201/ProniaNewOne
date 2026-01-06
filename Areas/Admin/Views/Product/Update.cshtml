@@ -1,10 +1,10 @@
-﻿@model Product;
+﻿@model ProductUpdateVM;
 <div class="container">
 
     <div class="row">
 
         <h2>Update Product</h2>
-        <form method="post">
+        <form method="post" enctype="multipart/form-data">
 
             <div class="text-danger" asp-validation-summary="All"></div>
             <div class="form-group">
@@ -19,14 +19,14 @@
             </div>
             <div class="form-group">
                 <label for="exampleInputEmail1">MainImageUrl</label>
-                <input class="form-control" id="exampleInputEmail1" asp-for="MainImageUrl" placeholder="Enter main image Url">
-                <span asp-validation-for="MainImageUrl" class="text-danger"></span>
+                <input class="form-control" id="exampleInputEmail1" asp-for="MainImage" placeholder="Enter main image Url">
+                <span asp-validation-for="MainImage" class="text-danger"></span>
             </div>
 
             <div class="form-group">
-                <label for="exampleInputEmail1">HoverImageUrl</label>
-                <input class="form-control" id="exampleInputEmail1" asp-for="HoverImageUrl" placeholder="Enter hover image Url">
-                <span asp-validation-for="HoverImageUrl" class="text-danger"></span>
+                <label for="exampleInputEmail1">HoverImage</label>
+                <input class="form-control" id="exampleInputEmail1" asp-for="HoverImage" placeholder="Enter hover image Url">
+                <span asp-validation-for="HoverImage" class="text-danger"></span>
             </div>
 
             <div class="form-group">

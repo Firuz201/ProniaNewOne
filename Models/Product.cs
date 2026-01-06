@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Pronia.Models.Common;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Pronia.Models
 {
@@ -16,10 +17,12 @@ namespace Pronia.Models
         public string? SKU { get; set; }
         [Required]
         public int CategoryId { get; set; }
-        public Category? Category { get; set; }
+        public Category Category { get; set; }
         [Required]
         public string MainImageUrl { get; set; }
+        
         [Required]
         public string HoverImageUrl { get; set; }
+        
     }
 }
