@@ -1,4 +1,4 @@
-﻿@model List<Product>
+﻿@model List<ProductGetVM>
 
 <div class="container">
     <div class="row">
@@ -29,7 +29,7 @@
 						<td><img src="~/assets/images/website-images/@product.MainImageUrl" alt="Alternate Text" /></td>
                         <td>@product.Name</td>
                         <td>@product.Price</td>
-                        <td>@product.Category.Name</td>
+                        <td>@product.CategoryName</td>
 
                         <td>
                             <a class="btn btn-warning" asp-action="Update" asp-route-id="@product.Id">Uptade</a>

@@ -14,9 +14,34 @@ public class ProductController(AppDbContext _context, IWebHostEnvironment _envir
 {
     public IActionResult Index()
     {
-        var products = _context.Products.Include(x=>x.Category).ToList();
+        List <ProductGetVM> vms = _context.Products.Include(x=>x.Category).Select(x=>new ProductGetVM()
+        {
+            Id = x.Id,
+            Name = x.Name,
+            Description = x.Description,
+            CategoryName = x.Category.Name,
+            HoverImageUrl = x.HoverImageUrl,
+            Price = x.Price,
+            SKU = x.SKU,
+            MainImageUrl = x.MainImageUrl
+        }).ToList();
 
-        return View(products);
+        //List<ProductGetVM> vms = new();
+
+        //foreach (var product in products) 
+        //{
+        //    ProductGetVM vm = new()
+        //    {
+        //        Id = product.Id,
+        //        Name = product.Name,
+
+        //    };
+
+        //    vms.Add(vm);
+        //}
+            
+
+        return View(vms);
     }
 
     [HttpGet]
