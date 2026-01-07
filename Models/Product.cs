@@ -23,6 +23,8 @@ namespace Pronia.Models
         
         [Required]
         public string HoverImageUrl { get; set; }
-        
+
+        public ICollection<ProductTag> ProductTags { get; set; } = [];
+
     }
 }
