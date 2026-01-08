@@ -14,7 +14,7 @@ namespace Pronia.Models
         [MaxLength (512),MinLength(3)]
 		public string? ImageUrl { get; set; }
         [NotMapped]
-        public IFormFile Image {  get; set; }
+        public IFormFile? Image {  get; set; }
         [Precision(10, 2)]
         public decimal DiscountPercentage { get; set; }
     }
